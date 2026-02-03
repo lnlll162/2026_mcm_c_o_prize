@@ -1,0 +1,4 @@
+segment,weeks_analyzed,elim_changed_rate,save_triggered_count,save_effective_rate,controversy_rate_old,controversy_rate_new,controversy_reduced_rate
+ALL,230,0.0565,46,0.2609,0.6522,0.6217,0.0467
+S01-27,184,0.0054,0,0.0000,0.6467,0.6413,0.0084
+S28-PLUS,46,0.2609,46,0.2609,0.6739,0.5435,0.1935

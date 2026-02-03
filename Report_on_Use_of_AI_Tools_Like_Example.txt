@@ -1,0 +1,27 @@
+Claude AI (accessed throughout project period)
+
+Query 1: “我们现在基本做完了，就剩下最后一个 8.4，我们一定要把这个 8.4 写得更完美。请根据题目要求完善 8.4：提出更公平/更兴奋的每周合并系统，并给出论文级论证与可复现的评估口径。”
+Output: 提供 8.4 的写作框架与内容：提出新赛制“动态 α(w) + Judges’ Save（bottom-two 后保留评委份额 j 更高者）”；定义公平性/争议指标；给出离线仿真评估流程与稳健性分析（S0=27/28/29）。Usage: 用于撰写与完善 `docs/methodology.md` 中 8.4（新赛制建议与离线评估）部分，并形成最终可直接引用的论证结构。
+
+Query 2: “开始做验证：先跑基线评估（bottom-(N+1)），再对新赛制做离线模拟；要求分别按 S0=27/28/29 三种情况跑完，并输出可引用的 CSV 指标表。”
+Output: 给出验证步骤与脚本/命令建议，协助定位需要输出的关键指标（改动率、Save 触发/有效率、争议率降低等），并帮助组织对比结果。Usage: 团队在本地运行脚本并生成以下文件用于论文引用：
+- `outputs/verify_baseline_percent_k1.csv`
+- `outputs/rule_comparison_s0_27.csv`
+- `outputs/rule_comparison_s0_28.csv`
+- `outputs/rule_comparison_s0_29.csv`
+- 以及补充评估表 `outputs/rules_comparison_all_seasons.csv`、`outputs/lb_grid_lam2.0_beta0.05.csv`
+
+Query 3: “请按 COMAP 截图里的格式规范，基于我们实际使用情况写一份 AI 使用报告，作为附录放在 25 页论文正文后面（不计入页数限制）。”
+Output: 生成并反复修改 AI 使用披露文本，确保包含工具名称、使用目的、代表性 Query/Output、以及人工复核与验证声明。Usage: 形成最终的 AI 使用报告附录文本（本文件）。
+
+Declaration
+
+All AI-assisted content was:
+1. Reviewed: 团队成员对 AI 提供的写作建议、方法口径与代码/验证流程建议进行了人工审阅。
+2. Modified: AI 输出未在未经修改的情况下直接用于最终论文或最终代码；在采用前进行了必要改写、整合与调整。
+3. Validated: 所有用于论文的数值结果与图表均通过团队本地运行脚本生成的输出文件进行核对与验证。
+4. Attributed: 本报告记录了项目中对 AI 工具的主要使用方式，以满足 COMAP 的透明披露要求。
+
+The core research questions, model design decisions, data analysis interpretations, and scientific conclusions were developed by the team. AI tools served as productivity aids for drafting, method consultation, and implementation guidance, but did not replace human creativity, critical thinking, or scientific judgment.
+
+All code, analysis results, and visualizations were verified by team members to ensure accuracy and appropriateness for the research objectives.

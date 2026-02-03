@@ -1,0 +1,139 @@
+模型优缺点汇总
+
+更新时间：2026-02-02
+
+一、反推（Inverse Inference）核心模型
+
+1）正则化排序反推模型（Regularized ranking inverse model, Percent-based）
+- 定义：
+  隐藏变量为每周粉丝份额 p_{i,w}（满足 simplex：p>=0 且同周求和=1）。
+  以“淘汰者相对更差”为约束构造 soft 排序损失 L_elim，并加入时间平滑正则 λ R_smooth 与中心化正则 β R_center：
+    J = L_elim + λ R_smooth + β R_center
+  用 softmax 参数化保证约束，通过数值优化（如 L-BFGS/Adam）求解得到 p_hat。
+- Pros：
+  1) 只需评委分与淘汰结果即可工作（真实票数不可得时可落地）。
+  2) 正则项可在多解集合中选取稳定代表解，使结果可复现、便于后续分析。
+  3) 连续可微、工程实现稳定；与 percent 规则天然匹配。
+  4) 产出的 p_hat 可复用到规则对比、争议案例、特征影响、新赛制仿真。
+- Cons：
+  1) 根本不可识别性：淘汰仅提供弱排序信息，真实 p 可能存在大量等价解；点估计依赖正则设定。
+  2) 超参数敏感：α/λ/β/δ/max_iter 会影响平滑程度与极端程度，需敏感性分析与 bootstrap 佐证。
+  3) 机制错配风险：若后期存在 bottom-two/save 但数据无标注，反推阶段无法硬编码，误差会混入 p_hat。
+  4) 强依赖预处理口径（alive 集合恢复、多淘汰/无淘汰周、N/A 与淘汰后 0 分处理）。
+
+2）Rank 规则下的反推/评估（Rank-based inference/evaluation）
+- 定义：
+  按周把评委份额 j 与粉丝份额 p 转换为名次 r^J、r^F，合并名次 R = r^J + r^F。
+  评估时用 C = -R 统一“越小越差”的方向。
+- Pros：
+  1) 对极端值更鲁棒（大票差被名次压缩）。
+  2) 规则叙事直观、易解释。
+- Cons：
+  1) 信息损失大：只保序不保差距，更适合区间/范围描述，不适合把点估计当精确票差。
+  2) 对微扰敏感：接近时名次互换导致结果跳变，bootstrap 区间更宽。
+  3) 离散化使可行域“台阶化”，更易出现等价解集合与不稳定。
+
+二、淘汰损失与正则项（Loss & Regularization）
+
+3）淘汰一致性损失：Logistic 排序损失（Soft pairwise ranking loss）
+- 定义：
+  对淘汰周 w，令淘汰者 e(w) 与幸存者 i 比较：
+    L_elim = Σ_w Σ_{i≠e(w)} log(1+exp(C_e - C_i))
+- Pros：
+  1) 软约束可容纳噪声与例外周；可微、优化友好。
+- Cons：
+  1) 只使用“淘汰者是谁”的信息，信息量有限；特殊周需要额外处理。
+
+4）Huber 鲁棒时间平滑 R_smooth
+- 定义：
+  对相邻周同一选手的 p 变化用 Huber 惩罚，λ 控制强度，δ 控制对突变的宽容。
+- Pros：
+  1) 符合“人气通常缓慢变化”的先验；Huber 允许少数高光周跳变。
+  2) 提升数值稳定性与可复现性。
+- Cons：
+  1) λ 过大/δ 过小会抹平真实突变；参数选择带主观性。
+
+5）L2 中心化 R_center（在多解中选代表解）
+- 定义：
+  方案文档口径为 Σ_w Σ_i (p_{i,w}-1/N_w)^2；部分实现中也可能以 Σ p^2 的最小范数形式出现。
+- Pros：
+  1) 抑制多解任意性，使点估计更稳定。
+- Cons：
+  1) 可能系统性低估极端粉丝效应；需用 β 敏感性说明结论不靠“强拉回均匀”。
+
+三、规则/赛制仿真模型（Rule Simulation Models）
+
+6）Percent 合成规则（Percent aggregation）
+- 定义：C = α j + (1-α) p；最低者淘汰。
+- Pros：
+  1) 保留差距信息，稳定且与连续优化匹配。
+  2) 跨季一致性通常高于 rank（仓库输出支持）。
+- Cons：
+  1) 对归一化口径敏感；评委缺失处理会影响 j。
+  2) 当 α 很小且 p 极端集中时，人气可能压过质量，引发争议。
+
+7）动态评委权重 α(w)（Dynamic alpha schedule）
+- 定义：线性日程 α(w)=α_start+(α_end-α_start)*(w-1)/(W-1)。
+- Pros：
+  1) 抑制早期投票噪声；后期保留观众主权。
+  2) 可预告与制度化，提升透明度。
+- Cons：
+  1) 参数选择主观；赛季长度变化带来解释成本。
+  2) 只能缓解极端背离，无法消除冲突。
+
+8）Bottom-two Judges’ Save（bottom2 后评委二选一）
+- 定义：先按 C_new 取 bottom2，再按评委份额 j 淘汰更低者。
+- Pros：
+  1) 轻干预纠偏：只在 bottom2 内裁决。
+  2) 可用 save_triggered/save_effective/controversy 等指标量化干预与争议变化。
+- Cons：
+  1) 公信力与透明度风险；可能放大评委偏差。
+  2) 题目数据缺少逐周 save 标注时，无法在反推阶段硬编码，只能在仿真/评估层面处理。
+
+四、评估、不确定性与敏感性框架（Metrics / Uncertainty / Sensitivity）
+
+9）Top-1/Top-2、一致性与 Bottom-N / Bottom-(N+k)
+- 定义：
+  Top-1：预测淘汰者是否为 argmin C；
+  Top-2：淘汰者是否落在 bottom2；
+  Bottom-N：多淘汰周用预测 bottomN 与真实淘汰集合对比；
+  k_extra：Bottom-(N+k) 的宽松口径敏感性。
+- Pros：
+  1) 与多淘汰周、潜在 save 机制兼容。
+  2) 口径可控，便于做稳健性报告。
+- Cons：
+  1) 指标不等于机制证明；口径选择会影响结果呈现，需谨慎解释。
+
+10）切换点敏感性（Switchpoint sensitivity, S0）
+- 定义：对 S0∈{27,28,29} 等候选切换点做分段汇总，检验结论稳健性。
+- Pros：
+  1) 将“规则变更季不确定”转化为可量化的稳健性论证。
+- Cons：
+  1) 仍是间接证据，无法替代真实 save 标注；分段汇总可能掩盖个别季异常。
+
+11）Block bootstrap 不确定性量化
+- 定义：按周（elim weeks）重采样，重复拟合得到 p_hat^(b)，输出 95% CI 与 ci_width。
+- Pros：
+  1) 直接刻画不可识别性与噪声带来的不确定性，提高可信度。
+- Cons：
+  1) 计算成本高；重采样设计（block 定义）会影响 CI。
+
+五、特征影响分析模型（Feature Effect Models）
+
+12）bootstrap 加权的选手级 p̄（inverse-CI weighting）
+- 定义：weight=1/(ci_width+ε)，用加权平均得到 p_bar_weighted。
+- Pros：
+  1) 自动降低“周数少/不确定大”选手的影响。
+- Cons：
+  1) 权重依赖估计的 CI，本身可能引入系统偏差；需做替代权重稳健性对照。
+
+13）行业小类合并（Rare-category merging）
+- 定义：样本数小于阈值的行业合并为 Other。
+- Pros：防止小样本类别造成虚假差异。
+- Cons：丢失细粒度信息；阈值主观。
+
+14）显著性检验：Kruskal–Wallis（主）+ ANOVA（参考）
+- Pros：Kruskal 适合非正态与组大小不均。
+- Cons：仅反映组间差异存在，不提供因果解释；忽略混杂变量需要进一步模型补强。
+
+

@@ -1,0 +1,53 @@
+feature,target,group,cohen_d_vs_overall,n_group
+industry_grouped,p_bar_weighted,Actor/Actress,-0.005366545112168237,128
+industry_grouped,p_bar_weighted,Athlete,0.16343700657154572,95
+industry_grouped,p_bar_weighted,Comedian,-0.5573752021815467,12
+industry_grouped,p_bar_weighted,Model,-0.5267801031629725,17
+industry_grouped,p_bar_weighted,Other,0.028276149139385403,33
+industry_grouped,p_bar_weighted,Singer/Rapper,0.014916567225508362,61
+industry_grouped,p_bar_weighted,Social Media Personality,0.1790601421502726,8
+industry_grouped,p_bar_weighted,TV Personality,-0.04574872448674391,67
+industry_grouped,j_bar,Actor/Actress,0.08698210087532635,128
+industry_grouped,j_bar,Athlete,0.12059378895282806,95
+industry_grouped,j_bar,Comedian,-0.6438073506217765,12
+industry_grouped,j_bar,Model,-0.1970525566019894,17
+industry_grouped,j_bar,Other,-0.2931291820365043,33
+industry_grouped,j_bar,Singer/Rapper,0.05576583939213533,61
+industry_grouped,j_bar,Social Media Personality,0.14237652810008392,8
+industry_grouped,j_bar,TV Personality,-0.10289428196874918,67
+age_bin,p_bar_weighted,<20,0.6274805648315517,23
+age_bin,p_bar_weighted,20-30,0.3597177228566891,104
+age_bin,p_bar_weighted,30-40,0.15164311891752413,126
+age_bin,p_bar_weighted,40-50,-0.32266843391814876,89
+age_bin,p_bar_weighted,50+,-0.5859475513096681,79
+age_bin,j_bar,<20,0.7077555093824319,23
+age_bin,j_bar,20-30,0.4956494037427719,104
+age_bin,j_bar,30-40,0.11275684683492228,126
+age_bin,j_bar,40-50,-0.27720257951109967,89
+age_bin,j_bar,50+,-0.7443307807336712,79
+partner_grouped,p_bar_weighted,Cheryl Burke,0.38787212900797535,25
+partner_grouped,p_bar_weighted,Derek Hough,0.6884875859558421,17
+partner_grouped,p_bar_weighted,Emma Slater,-0.2868024832258784,16
+partner_grouped,p_bar_weighted,Karina Smirnoff,-0.16332642485549334,18
+partner_grouped,p_bar_weighted,Kym Johnson,0.08948476489198529,14
+partner_grouped,p_bar_weighted,Maksim Chmerkoskiy,0.3636992050938157,17
+partner_grouped,p_bar_weighted,Mark Ballas,0.491530286848571,21
+partner_grouped,p_bar_weighted,Other,-0.1832564461905884,210
+partner_grouped,p_bar_weighted,Peta Murgatroyd,-0.1315307383062939,15
+partner_grouped,p_bar_weighted,Sharna Burgess,0.08485037457365266,14
+partner_grouped,p_bar_weighted,Tony Dovolani,-0.05826019436194856,21
+partner_grouped,p_bar_weighted,Valentin Chmerkovskiy,0.408799438073973,19
+partner_grouped,p_bar_weighted,Witney Carson,0.009852885122615526,14
+partner_grouped,j_bar,Cheryl Burke,0.19735742414854615,25
+partner_grouped,j_bar,Derek Hough,1.0164682125438735,17
+partner_grouped,j_bar,Emma Slater,-0.4791065535141639,16
+partner_grouped,j_bar,Karina Smirnoff,0.054205696245539954,18
+partner_grouped,j_bar,Kym Johnson,0.18695533985214202,14
+partner_grouped,j_bar,Maksim Chmerkoskiy,0.27347816822552506,17
+partner_grouped,j_bar,Mark Ballas,0.4779208118572791,21
+partner_grouped,j_bar,Other,-0.15607957116762702,210
+partner_grouped,j_bar,Peta Murgatroyd,-0.2241817724165452,15
+partner_grouped,j_bar,Sharna Burgess,0.03383362116976951,14
+partner_grouped,j_bar,Tony Dovolani,-0.23163791771901876,21
+partner_grouped,j_bar,Valentin Chmerkovskiy,0.34377727234883254,19
+partner_grouped,j_bar,Witney Carson,0.09722836228604607,14

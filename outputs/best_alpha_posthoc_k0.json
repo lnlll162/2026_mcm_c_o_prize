@@ -1,0 +1,27 @@
+{
+  "best_alpha": 0.0,
+  "k_extra": 0,
+  "objective": "bottomN_all",
+  "base_alpha": 0.2,
+  "metrics": {
+    "ALL_bottomN_all": 0.9087301587301587,
+    "ALL_bottomN_rate": 0.9435399159663866,
+    "S01_27_bottomN_all": 0.9205614344503233,
+    "S01_27_bottomN_rate": 0.9541078777189888,
+    "S28_PLUS_bottomN_all": 0.863095238095238,
+    "S28_PLUS_bottomN_rate": 0.9027777777777779
+  },
+  "config": {
+    "alpha_start": 0.0,
+    "alpha_stop": 1.0,
+    "alpha_step": 0.05,
+    "k_extra": 0,
+    "min_season": 1,
+    "max_season": 34,
+    "lam": 1.0,
+    "beta": 0.01,
+    "delta": 0.05,
+    "max_iter": 200,
+    "cache": "runs/p_cache_base_alpha0.20.parquet"
+  }
+}

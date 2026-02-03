@@ -1,0 +1,27 @@
+Report on Use of AI Tools（AI 工具使用报告）
+
+1. Cursor IDE 内置 AI 编程/写作助手（通过 Cursor 聊天面板访问；2026 年 2 月使用）
+   Query: “我们现在基本做完了，就剩下最后一个 8.4，我们一定要把这个 8.4 写的完美一点。你自己看题目要求确定，并把 8.4 写成论文级别，且能落到可复现的评估流程。”
+   Output: 给出 8.4 的完整写法框架与可执行定义：提出“动态权重 α(w) + Judges’ Save（bottom-two 后救回评委份额 j 更高者）”的新赛制；明确“公平/更好看”的可量化指标；并给出离线仿真评估流程（输入 p̂、j，模拟淘汰并比较争议率/改动率/稳健性）。
+
+2. Cursor IDE 内置 AI 编程/写作助手（通过 Cursor 聊天面板访问；2026 年 2 月使用）
+   Query: “开始做验证。先跑基线评估（bottom-(N+1)），再验证新赛制：动态 α(w)+Judges’ Save，并按 S0=27/28/29 三种起始赛季都跑，输出可引用的 CSV 结果表。”
+   Output: 提供验证思路、脚本结构与命令行运行建议；并协助生成/组织对比输出文件。团队在本地执行并生成了以下关键结果文件（示例）：
+   - outputs/verify_baseline_percent_k1.csv（基线一致性评估，k=1）
+   - outputs/rule_comparison_s0_27.csv、outputs/rule_comparison_s0_28.csv、outputs/rule_comparison_s0_29.csv（新旧规则对比与敏感性分析汇总）
+   - outputs/rules_comparison_all_seasons.csv、outputs/lb_grid_lam2.0_beta0.05.csv（附加评估/网格参数尝试的结果表）
+
+3. Cursor IDE 内置 AI 编程/写作助手（通过 Cursor 聊天面板访问；2026 年 2 月使用）
+   Query: “这是我这次参加比赛需要写的 AI 报告。请按 COMAP 截图里的格式规范，结合我们实际使用情况，写一份 AI 使用报告，放在一个新的 .txt 文件里。”
+   Output: 生成“Report on Use of AI Tools”格式的披露文本（包含工具名称、用途、Query/Output 记录、以及核验与负责任使用声明），用于附在 25 页论文正文之后（不计入页数限制）。
+
+Declaration（声明）
+
+1. Reviewed（人工复核）：团队成员对 AI 建议的写作、方法口径与代码思路进行了人工审阅。
+2. Modified（必要修改）：AI 输出未在未经修改的情况下直接作为最终论文或最终代码提交；在采用前进行了必要的改写、整合与调整。
+3. Validated（结果验证）：所有用于论文的数值结论均通过团队在本地运行脚本生成的输出文件进行核对验证（例如 outputs/ 下的 CSV 汇总表与 supplements/ 下的图表与表格）。
+4. Attributed（已披露）：本报告记录了项目中对 AI 工具的主要使用方式，用于满足 COMAP 对透明披露的要求。
+
+Team responsibility（团队责任）
+
+本项目的研究问题拆解、建模设计决策、数据分析解释与最终科学结论均由团队成员完成。AI 工具仅作为生产力辅助，用于代码/写作建议与实现指导，并未替代团队的创造性、批判性思维与科学判断。

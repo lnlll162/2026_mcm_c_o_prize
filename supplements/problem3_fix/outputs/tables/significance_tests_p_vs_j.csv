@@ -1,0 +1,7 @@
+feature,target,test,statistic,p_value,groups
+industry_grouped,p_bar_weighted,kruskal,13.961329946006344,0.05187342779958941,8
+industry_grouped,j_bar,kruskal,13.547412236800342,0.05984206132072707,8
+age_bin,p_bar_weighted,kruskal,66.47178668536799,1.2598434571622058e-13,5
+age_bin,j_bar,kruskal,97.12099077713737,4.032556426118104e-20,5
+partner_grouped,p_bar_weighted,kruskal,38.52471126825503,0.00012598572840405775,13
+partner_grouped,j_bar,kruskal,46.295524896396934,6.170312671737248e-06,13

@@ -1,0 +1,62 @@
+Report on Use of AI Tools
+
+1. LLM-based assistant (chat-based AI; accessed Feb 2026)
+
+Purpose of use:
+A) English polishing and rewriting: improving grammar, clarity, conciseness, and consistency of the report.
+B) Writing and structure support: suggesting alternative phrasing and possible section/paragraph organization.
+C) Modeling discussion support: helping interpret the problem statement, brainstorm reasonable assumptions, and outline candidate modeling approaches at a high level.
+D) Coding assistance (limited): drafting small Python scripts for data visualization/plotting and assisting with minor debugging of plotting code.
+
+Query (example):
+"Please rewrite the following paragraph in academic English without changing the technical meaning, and suggest a clearer subsection structure for this part." 
+
+Output (example):
+"Provided a rewritten paragraph and a suggested structure (e.g., Assumptions → Model Formulation → Evaluation → Discussion), without introducing new technical claims." 
+
+Query (example):
+"Given our goal of comparing rule effects across seasons, what are reasonable candidate modeling directions and validation checks to consider?" 
+
+Output (example):
+"Suggested several high-level options (e.g., baseline comparisons, sensitivity analysis, robustness checks) and cautions about assumptions; final choices were made by the team." 
+
+Query (example):
+"Write a Python script to load our CSV outputs and generate the required plots (boxplots/bar charts) with labeled axes and saved figures." 
+
+Output (example):
+"Generated a draft plotting script; the team integrated it into the project, ran it locally, and corrected details (paths, parameters, labels) as needed." 
+
+Verification and responsibility:
+All final modeling decisions, key assumptions, mathematical derivations, computations, code used for final results, and conclusions were produced by the team and independently checked. AI outputs were treated as non-authoritative suggestions and were included only after verification via our own reasoning, reruns of computations, and inspection of generated figures. Any references/citations were verified against original sources before inclusion.
+
+
+AI工具使用情况说明
+
+1. 基于大语言模型的对话式AI（使用时间：2026年2月）
+
+使用目的：
+A）英文润色与改写：改进语法、表达清晰度与简洁性，统一行文风格。
+B）写作与结构建议：提供替代表述与章节/段落组织建议。
+C）建模思路梳理：辅助理解题意、讨论合理假设，并在高层次上给出候选建模方向与验证思路。
+D）代码辅助（有限）：用于撰写/修改少量 Python 脚本以完成数据可视化绘图，并对绘图相关问题进行小范围调试建议。
+
+输入（示例）：
+“请在不改变技术含义的前提下，将下面这段话改写成更学术、更清晰的英文，并建议这一部分更合理的小节结构。”
+
+输出（示例）：
+“给出改写版本与推荐结构（如：假设→模型→评估→讨论），不新增技术主张。”
+
+输入（示例）：
+“为了比较不同赛季规则影响，我们可以考虑哪些合理的建模方向与验证/稳健性检查？”
+
+输出（示例）：
+“给出若干高层次备选方案与注意事项（如基线对比、敏感性分析、稳健性检验等）；最终方案由队伍自行决定。”
+
+输入（示例）：
+“请写一个 Python 脚本，读取我们的 CSV 输出并生成需要的图（箱线图/柱状图），包含坐标轴标签并保存图片文件。”
+
+输出（示例）：
+“生成绘图脚本初稿；队伍在本地集成运行，并根据实际路径、参数与标注要求进行修正。”
+
+核验与责任：
+所有最终建模决策、关键假设、数学推导、计算结果、用于最终结论的代码与图表均由队伍独立完成并复核。AI输出仅作为非权威建议，在通过队伍的独立推理、重复运行计算与检查生成图表无误后才被采纳。所有引用信息在纳入论文前均以原始来源进行核对。
